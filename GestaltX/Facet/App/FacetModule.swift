@@ -371,9 +371,7 @@ struct FacetTokenImportView: View {
                             // helper still shows a token minted
                             // before the last reboot under "Ready
                             // to Active"; it must be regenerated.
-                            resultText = LilaCopy.localized(
-                                "令牌格式正确，但已被系统拒绝（错误 \(outcome.lastErrno)）：这是旧令牌，重启后已失效。回 hotd0g 助手先点 Active 重新生成，再复制新令牌导入，不要直接复制旧令牌。",
-                                "The token is well-formed but the system rejected it (error \(outcome.lastErrno)): it is a stale token from before the last reboot. In the hotd0g helper tap Active to mint a fresh token first, then copy and import the new one.")
+                            resultText = LilaCopy.localized(LilaCopy.format("令牌格式正确，但已被系统拒绝（错误 %@）：这是旧令牌，重启后已失效。回 hotd0g 助手先点 Active 重新生成，再复制新令牌导入，不要直接复制旧令牌。", "The token is well-formed but the system rejected it (error %@): it is a stale token from before the last reboot. In the hotd0g helper tap Active to mint a fresh token first, then copy and import the new one.", [outcome.lastErrno]))
                         } else {
                             resultText = L("No valid token found. Copy the full token text from blobswap and try again.")
                         }

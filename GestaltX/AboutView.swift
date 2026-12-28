@@ -330,11 +330,9 @@ struct OpenSourceLegalView: View {
         return VStack(spacing: 8) {
             Text("\(L("LilaShift")) \(GestaltBrand.version) (\(GestaltBrand.build))")
                 .foregroundStyle(LilaColors.muted)
-            Text(LilaCopy.localized("原项目：huamidev 的 GestaltX · 增强版：\(GestaltBrand.developer)",
-                                    "Based on GestaltX by huamidev · Enhanced by \(GestaltBrand.developer)"))
+            Text(LilaCopy.localized(LilaCopy.format("原项目：huamidev 的 GestaltX · 增强版：%@", "Based on GestaltX by huamidev · Enhanced by %@", [GestaltBrand.developer])))
                 .foregroundStyle(LilaColors.muted)
-            Text(LilaCopy.localized("© \(String(year)) huamidev。遵循 GNU GPL v3 许可。",
-                                    "© \(String(year)) huamidev. Licensed under the GNU GPL v3."))
+            Text(LilaCopy.localized(LilaCopy.format("© %@ huamidev。遵循 GNU GPL v3 许可。", "© %@ huamidev. Licensed under the GNU GPL v3.", [String(year)])))
                 .foregroundStyle(LilaColors.muted)
         }
         .font(.caption)
