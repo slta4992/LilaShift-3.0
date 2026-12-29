@@ -1,0 +1,57 @@
+name: Xcode probe
+on:
+  push:
+    branches:
+      - probe-1
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: List Xcodes, SDKs and simulator runtimes
+        shell: bash
+        run: |
+          set -uo pipefail
+          echo "== Xcodes =="
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app" ] || continue
+            p="$app/Contents/Developer"
+            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null)
+            b=$(/usr/libexec/PlistBuddy -c 'Print :ProductBuildVersion' "$app/Contents/Info.plist" 2>/dev/null)
+            echo "$app  version=$v build=$b"
+          done
+          echo "== default xcode =="
+          xcodebuild -version || true
+          echo "== sdks (default) =="
+          xcodebuild -showsdks || true
+          echo "== runtime images on disk =="
+          ls -d /Library/Developer/CoreSimulator/Profiles/Runtimes/* 2>/dev/null || echo none
+          echo "== simctl runtimes =="
+          xcrun simctl list runtimes 2>/dev/null || true
+          echo "== simctl runtimes json =="
+          xcrun simctl list runtimes -j 2>/dev/null | head -c 3000 || true
+      - name: Try actool with every Xcode
+        shell: bash
+        run: |
+          set -uo pipefail
+          for app in /Applications/Xcode*.app; do
+            [ -d "$app" ] || continue
+            dev="$app/Contents/Developer"
+            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null)
+            echo "===== $app ($v) ====="
+            AC="$dev/usr/bin/actool"
+            SDK="$dev/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk"
+            out=$(mktemp -d)
+            "$AC" GestaltX/Assets.xcassets --compile "$out" \
+              --output-format human-readable-text --notices --warnings \
+              --app-icon AppIcon --accent-color AccentColor \
+              --target-device iphone --target-device ipad \
+              --minimum-deployment-target 26.0 \
+              --platform iphoneos --sdk "$SDK" 2>&1 | tail -20
+            echo "exit=$? out=$out"
+            ls "$out" | head -5
+          done
