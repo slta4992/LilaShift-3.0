@@ -2,12 +2,12 @@ name: Xcode probe
 on:
   push:
     branches:
-      - probe-1
+      - probe-2
   workflow_dispatch:
 jobs:
   probe:
     runs-on: macos-26-intel
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,43 +15,43 @@ jobs:
       - name: List Xcodes, SDKs and simulator runtimes
         shell: bash
         run: |
-          set -uo pipefail
+          set +e
+          shopt -s nullglob
           echo "== Xcodes =="
           for app in /Applications/Xcode*.app; do
-            [ -d "$app" ] || continue
-            p="$app/Contents/Developer"
-            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null)
-            b=$(/usr/libexec/PlistBuddy -c 'Print :ProductBuildVersion' "$app/Contents/Info.plist" 2>/dev/null)
+            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null | tr -d '\r')
+            b=$(/usr/libexec/PlistBuddy -c 'Print :ProductBuildVersion' "$app/Contents/Info.plist" 2>/dev/null | tr -d '\r')
             echo "$app  version=$v build=$b"
           done
           echo "== default xcode =="
-          xcodebuild -version || true
-          echo "== sdks (default) =="
-          xcodebuild -showsdks || true
-          echo "== runtime images on disk =="
+          xcodebuild -version
+          echo "== sdks =="
+          xcodebuild -showsdks
+          echo "== runtime dirs =="
           ls -d /Library/Developer/CoreSimulator/Profiles/Runtimes/* 2>/dev/null || echo none
           echo "== simctl runtimes =="
-          xcrun simctl list runtimes 2>/dev/null || true
-          echo "== simctl runtimes json =="
-          xcrun simctl list runtimes -j 2>/dev/null | head -c 3000 || true
+          xcrun simctl list runtimes 2>&1 | head -40
+          echo "== done =="
+          exit 0
       - name: Try actool with every Xcode
         shell: bash
         run: |
-          set -uo pipefail
+          set +e
+          shopt -s nullglob
           for app in /Applications/Xcode*.app; do
-            [ -d "$app" ] || continue
             dev="$app/Contents/Developer"
-            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null)
+            v=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist" 2>/dev/null | tr -d '\r')
             echo "===== $app ($v) ====="
             AC="$dev/usr/bin/actool"
             SDK="$dev/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk"
+            echo "actool exists: $([ -x "$AC" ] && echo yes || echo no)  sdk: $([ -d "$SDK" ] && echo yes || echo no)"
             out=$(mktemp -d)
             "$AC" GestaltX/Assets.xcassets --compile "$out" \
               --output-format human-readable-text --notices --warnings \
               --app-icon AppIcon --accent-color AccentColor \
               --target-device iphone --target-device ipad \
               --minimum-deployment-target 26.0 \
-              --platform iphoneos --sdk "$SDK" 2>&1 | tail -20
-            echo "exit=$? out=$out"
-            ls "$out" | head -5
+              --platform iphoneos --sdk "$SDK" 2>&1 | tail -25
+            echo "--- out files: $(ls "$out" | wc -l)"
           done
+          exit 0
