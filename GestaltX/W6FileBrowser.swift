@@ -857,59 +857,59 @@ enum W6SplashAdPathTable {
     /// them on its own device yet.
     static let entries: [W6SplashAdPathEntry] = [
         W6SplashAdPathEntry(
-            bundleID: "com.taobao.taobao4iphone", appName: "淘宝",
+            bundleID: "com.taobao.taobao4iphone", appName: ArText.d("淘宝"),
             relativePath: "Documents/TBDocuments/bootImagebiz",
             source: "Erosion-CN v1.0.6 (#56)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.taobao.taobao4iphone", appName: "淘宝",
+            bundleID: "com.taobao.taobao4iphone", appName: ArText.d("淘宝"),
             relativePath: "Documents/TBDocuments/bootImageDoc",
             source: "Erosion-CN v1.0.6 (#56)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.taobao.taobao4iphone", appName: "淘宝",
+            bundleID: "com.taobao.taobao4iphone", appName: ArText.d("淘宝"),
             relativePath: "Documents/TBDocuments/bootImagesDoc",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.360buy.jdmobile", appName: "京东",
+            bundleID: "com.360buy.jdmobile", appName: ArText.d("京东"),
             relativePath: "Library/Caches/startADImage",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.dianping.dpscope", appName: "大众点评",
+            bundleID: "com.dianping.dpscope", appName: ArText.d("大众点评"),
             relativePath: "Documents/splashes_new",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "cn.10086.app", appName: "中国移动",
+            bundleID: "cn.10086.app", appName: ArText.d("中国移动"),
             relativePath: "Library/DownloadCenter",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.tencent.live4iphone", appName: "腾讯视频",
+            bundleID: "com.tencent.live4iphone", appName: ArText.d("腾讯视频"),
             relativePath: "Library/Caches/QAD/PreloadImageAdOrderCache",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.tencent.live4iphone", appName: "腾讯视频",
+            bundleID: "com.tencent.live4iphone", appName: ArText.d("腾讯视频"),
             relativePath: "Library/Caches/QAD/QADWatchHistoryAdCache",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.tencent.live4iphone", appName: "腾讯视频",
+            bundleID: "com.tencent.live4iphone", appName: ArText.d("腾讯视频"),
             relativePath: "Library/Caches/QAD/maxViewAdCacheFolderName",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.tencent.live4iphone", appName: "腾讯视频",
+            bundleID: "com.tencent.live4iphone", appName: ArText.d("腾讯视频"),
             relativePath: "Library/Caches/TAD/PushAdPendantCache",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.tencent.live4iphone", appName: "腾讯视频",
+            bundleID: "com.tencent.live4iphone", appName: ArText.d("腾讯视频"),
             relativePath: "Library/Caches/TADCache",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "com.dragon.read", appName: "番茄小说",
+            bundleID: "com.dragon.read", appName: ArText.d("番茄小说"),
             relativePath: "Documents/TTAdSplashSimpleCache",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "ctrip.com", appName: "携程旅行",
+            bundleID: "ctrip.com", appName: ArText.d("携程旅行"),
             relativePath: "Library/Caches/LoadingImages",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
         W6SplashAdPathEntry(
-            bundleID: "ctrip.wireless", appName: "携程旅行",
+            bundleID: "ctrip.wireless", appName: ArText.d("携程旅行"),
             relativePath: "Library/Caches/LoadingImages",
             source: "Erosion-CN v1.0.7 (#58)", verification: .pendingVerification, note: ""),
     ]
